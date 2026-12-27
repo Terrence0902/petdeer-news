@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026-12-28 晨间融合 · PetDeer</title>
+<style>
+:root{
+  --bg:#fdf7ee; --bg2:#fff3e0; --card:#fffdf9; --ink:#3b2f24; --ink2:#7a6a58;
+  --line:#f0e2cd; --accent:#e8890c; --accent2:#f5b544; --soft:#fff0d8;
+  --radius:22px; --shadow:0 10px 30px rgba(180,120,40,.10), 0 2px 8px rgba(180,120,40,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 40%,var(--bg) 100%);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.65;font-size:16px;padding-bottom:80px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(253,247,238,.86);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.brand{font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap;margin-right:6px;letter-spacing:.3px}
+.nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
+.nav a.active{background:linear-gradient(135deg,#f5b544,#e8890c);color:#fff;box-shadow:0 4px 12px rgba(232,137,12,.28)}
+/* hero */
+.hero{margin:20px 0 8px;padding:26px 22px 22px;border-radius:28px;
+  background:linear-gradient(135deg,#fff6e4 0%,#ffe6bd 55%,#ffd79a 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.hero-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:4px 11px;border-radius:999px;background:rgba(232,137,12,.14);color:#a45c04;font-weight:600;letter-spacing:.3px}
+.pill.soft{background:rgba(255,255,255,.7);color:var(--ink2)}
+.hero h1{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hero .d{font-size:32px;letter-spacing:-.5px;font-weight:800}
+.hero .w{font-size:17px;color:#96652a;font-weight:600}
+.poem{margin-top:10px;font-size:15px;color:#8a5a1d;font-family:"Songti SC","Kaiti SC",serif}
+.hero-sub{margin-top:8px;font-size:13px;color:#96703a}
+/* chips */
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 3px 10px rgba(180,120,40,.05)}
+.chip-k{display:block;font-size:12px;color:var(--ink2)}
+.chip-v{display:block;font-size:14px;font-weight:600;margin-top:2px}
+.chip.hot{background:linear-gradient(135deg,#fff1dc,#ffe0b8);border-color:#f3c98a}
+.chip.hot .chip-v{color:#c4600a}
+.chip.done{opacity:.65}
+/* grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2:before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.wrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px dashed #f5e8d5}
+.wrow:last-child{border-bottom:0}
+.wrow span{color:var(--ink2)}
+.tip{margin-top:10px;font-size:13px;color:#8a5a1d;background:var(--soft);border-radius:12px;padding:10px 12px}
+/* tea */
+.tea h3{font-size:16px}
+.tea-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.tea-ico{font-size:18px;line-height:1.2}
+.tea-head p{font-size:12px;color:var(--ink2);margin-top:2px}
+.tea-list{list-style:none;font-size:13.5px}
+.tea-list li{display:grid;grid-template-columns:76px 52px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed #f5e8d5;align-items:baseline}
+.tea-list li:last-child{border-bottom:0}
+.tm{font-weight:600}.tg{color:#c4600a;font-weight:700}.td{color:var(--ink2);font-size:12.5px}
+.tea-note{font-size:12.5px;color:var(--ink2);margin-top:8px;background:#fdf3e3;border-radius:12px;padding:10px 12px}
+.tea.day{border-top:3px solid #f0b24a}
+.tea.night{border-top:3px solid #a48bc7}
+.tea-stack{display:flex;flex-direction:column;gap:16px}
+/* todo */
+.todo-list{list-style:none}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #f5e8d5;cursor:pointer}
+.todo:last-child label{border-bottom:0}
+.todo input{display:none}
+.tdot{flex:0 0 20px;height:20px;border-radius:7px;border:1.8px solid #e3cba6;margin-top:2px;position:relative;transition:.15s;background:#fff}
+.todo input:checked + .tdot{background:linear-gradient(135deg,#f5b544,#e8890c);border-color:#e8890c}
+.todo input:checked + .tdot:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.tbody{display:block;font-size:14px;line-height:1.5}
+.tno{display:inline-block;min-width:20px;color:#c9b08c;font-size:12px;font-weight:700}
+.tel{display:inline-block;font-size:11px;font-weight:700;color:#a45c04;background:var(--soft);border-radius:6px;padding:1px 6px;margin-right:6px}
+.tact{display:inline}
+.tmeta{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px;padding-left:26px}
+.todo input:checked ~ .tbody .tact{text-decoration:line-through;color:#b6a48e}
+.todo.opt .tel{background:#f1eee9;color:#8b8175}
+/* projects + nudge */
+.prow{display:grid;grid-template-columns:92px 1fr auto;gap:8px;font-size:13.5px;padding:8px 0;border-bottom:1px dashed #f5e8d5;align-items:baseline}
+.prow:last-child{border-bottom:0}
+.prow b{font-size:13px}.prow span{color:var(--ink2);font-size:12.5px}.prow em{font-style:normal;font-size:12px;color:#c4600a;font-weight:700}
+.nudge{background:linear-gradient(135deg,#fff4e0,#ffe3b8);border:1px solid #f3cf9a;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.nudge h2{font-size:15px;color:#a45c04;margin-bottom:8px;letter-spacing:1px}
+.nudge p{font-size:17px;font-weight:600;line-height:1.7}
+/* section title */
+.sec{margin:34px 0 16px;display:flex;align-items:baseline;gap:12px}
+.sec h2{font-size:21px;letter-spacing:-.2px}
+.sec span{font-size:13px;color:var(--ink2)}
+/* news */
+.ngroup{margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 6px;box-shadow:var(--shadow)}
+.nghead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ngico{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+.ngico svg{width:18px;height:18px}
+.nghead h3{font-size:15.5px;color:var(--ink)}
+.nghead .line{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 35%,#fff),transparent)}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:10px}
+.nc{display:block;text-decoration:none;color:inherit;background:#fffaf2;border:1px solid #f6e9d6;border-left:3px solid var(--c);
+  border-radius:14px;padding:13px 14px;transition:.18s}
+.nc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(180,120,40,.10)}
+.nc h4{font-size:14.5px;line-height:1.5;margin-bottom:6px}
+.nc p{font-size:12.8px;color:var(--ink2);line-height:1.7}
+.nfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:#a2937f}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);border-radius:999px;padding:1px 8px}
+/* picks */
+.hscroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.sc{flex:0 0 300px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.ssec{display:inline-block;font-size:11.5px;font-weight:700;color:#a45c04;background:var(--soft);border-radius:999px;padding:2px 9px}
+.sc h4{font-size:15px;margin:9px 0 7px;line-height:1.45}
+.sc p{font-size:12.8px;color:var(--ink2);line-height:1.7}
+.ssrc{display:block;margin-top:9px;font-size:11.5px;color:#a2937f}
+/* knowledge */
+.kc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(180,120,40,.05);overflow:hidden}
+.kc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:14.5px;font-weight:600}
+.kc summary::-webkit-details-marker{display:none}
+.knum{font-size:12px;color:#c9b08c;font-weight:700}
+.kplus{margin-left:auto;color:var(--accent);font-size:18px;transition:.2s}
+.kc[open] .kplus{transform:rotate(45deg)}
+.kbody{padding:0 16px 16px;font-size:13.2px;color:var(--ink2);line-height:1.8}
+/* footer */
+.foot{margin:30px 0 10px;text-align:center;font-size:12px;color:#a2937f;line-height:1.9}
+#top{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#f5b544,#e8890c);color:#fff;box-shadow:0 8px 20px rgba(232,137,12,.35);
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#top.show{opacity:1;pointer-events:auto}
+#top svg{width:20px;height:20px}
+@media(max-width:768px){
+  .grid2,.ngrid{grid-template-columns:1fr}
+  .hero .d{font-size:26px}
+  .hero{padding:22px 18px 18px;border-radius:22px}
+  body{font-size:15px}
+  .sec h2{font-size:19px}
+  .sc{flex:0 0 82vw}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <span class="brand">PetDeer 晨间融合</span>
+  <a href="#morning" class="active">晨报</a>
+  <a href="#news">七元素新闻</a>
+  <a href="#picks">八版块精选</a>
+  <a href="#cards">知识卡片</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero" id="morning">
+  <div class="hero-top"><span class="pill">冬至 · 第 7 天</span><span class="pill soft">连续第 78 天</span></div>
+  <h1><span class="d">2026-12-28</span><span class="w">星期一</span></h1>
+  <p class="poem">「天时人事日相催，冬至阳生春又来。」—— 唐 · 杜甫《小至》</p>
+  <p class="hero-sub">六安 · 晴 0—13 ℃ · AQI 36 优 · 冬至第 7 天、温差 13 ℃不宜户外、训练收室内 · MPA 已考完：留准考证、出分提前到 1 月底前、考后第九天理复试材料</p>
+</header>
+<div class="strip"><div class="chip done"><span class="chip-k">事业编笔试</span><span class="chip-v">✅ 已考完（10-17）</span></div><div class="chip done"><span class="chip-k">国考笔试</span><span class="chip-v">✅ 已考完（11-29）</span></div><div class="chip done"><span class="chip-k">MPA 联考</span><span class="chip-v"><b>✅ 已考完</b>（12-19，上午管综 / 下午英语二）</span></div><div class="chip hot"><span class="chip-k">冬至节气</span><span class="chip-v"><b>冬至第 7 天</b>（12-22 交节 · 一九第 7 天 · 距大寒 23 天）</span></div><div class="chip normal"><span class="chip-k">本周剩余</span><span class="chip-v">周一 · 本周开局（距元旦 4 天）</span></div></div>
+
+<section class="grid2">
+  <div class="card">
+    <h2>天气 · 六安</h2>
+    <div class="wrow"><span>天气</span><b>晴（中央气象台 / 中国天气网 / 墨迹一致）</b></div><div class="wrow"><span>气温</span><b>0 — 13 ℃（中国天气网 13/0 ℃、墨迹 13/0 ℃、中央气象台 13/1 ℃；按早晚偏冷备衣，昼夜温差约 13 ℃）</b></div><div class="wrow"><span>空气质量</span><b>AQI 36 · 优（墨迹天气 12-28 预报；中央气象台实况优）</b></div><div class="wrow"><span>湿度 / 降水</span><b>约 54% / 0%</b></div><div class="wrow"><span>风力</span><b>东风 2 级 / 微风（转东北风 <3 级）</b></div><div class="wrow"><span>日出 / 日落</span><b>07:12 / 17:18</b></div>
+    <p class="tip">今日六安晴、0—13 ℃（按早晚偏冷备衣、昼夜温差约 13 ℃）、湿度约 54%、降水 0%、AQI 36 优、东风 2 级；墨迹提示感冒极易发生、气温过低较不适宜户外运动，训练收室内。冬至第 7 天、「一九」第 7 天，起居早卧晚起待日光，晨起「三个 3 分钟」缓起身，戴帽围巾护头颈、口罩护嗓（常咳嗽），白水 2000—2500 ml。安徽气象：27—30 日全省气温回升、30 日最高 13—16 ℃，31 日冷空气抵达、元旦全省平均降 7—10 ℃，跨年前后温差大。MPA 考后第九天：出分提前到 1 月底前（春节前），留准考证、理复试材料、按区间估分定位；事业编与国考均已考完。</p>
+  </div>
+  <div class="nudge">
+    <h2>今日 NUDGE</h2>
+    <p>冬至一九第7天晴冷温差13℃，护颈口罩别晨练；恢复荷叶3g陈皮5g温饮，补称体重列复试材料。</p>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:16px">
+  <h2>昼夜双轨茶方 · 650 ml 塑料杯</h2>
+  <div class="tea-stack">
+    <article class="card tea day">
+      <div class="tea-head"><span class="tea-ico">☀</span><div><h3>六安瓜片荷叶陈皮饮</h3><p>07:30—19:00 · 提神理气祛湿 · 🟢 连 5 停 2 新窗口第 1 天恢复荷叶 3 g、陈皮 5 g</p></div></div>
+      <ul class="tea-list"><li><span class="tm">六安瓜片</span><span class="tg">3 g</span><span class="td">周一底茶 · 整叶入袋不洗茶</span></li><li><span class="tm">干荷叶</span><span class="tg">3 g</span><span class="td">12-28 恢复 · 撕碎入袋</span></li><li><span class="tm">陈皮</span><span class="tg">5 g</span><span class="td">回 5 g · 掰小瓣</span></li><li><span class="tm">枸杞</span><span class="tg">8 粒</span><span class="td">整粒撒面 · 常驻</span></li><li><span class="tm">山楂片</span><span class="tg">3 g</span><span class="td">干片直入 · 消食理气</span></li></ul>
+      <p class="tea-note">装袋顺序：陈皮压底 → 荷叶碎 → 瓜片 → 山楂片 → 枸杞撒面。五味全部为整叶/碎叶/小瓣/干片/整粒，耐开水、无需洗茶与久煮；直冲 650 ml 至八分满留缝防顶盖，首泡 5 min，续水每泡多闷 1 min，可续 4—5 次，当日总量 1300—1600 ml；16:00 后只续清水、17:00 起少抿。🟢 按 v3.0 连 5 停 2：12-26/27 停荷叶（陈皮 6 g），今日 12-28 恢复荷叶 3 g/陈皮 5 g，新窗口 12-28—2027-01-01，01-02/03 停 2 天、陈皮回 6 g。冬至「一九」晴燥、说话多咽干，瓜片提神、荷叶陈皮理气祛湿，适配湿热火盛常咳；空腹别喝浓茶、饭后温饮。</p>
+    </article>
+    <article class="card tea night">
+      <div class="tea-head"><span class="tea-ico">🌙</span><div><h3>藤茶麦冬罗汉果饮</h3><p>19:15—21:30 · 消食安神 · 零咖啡因</p></div></div>
+      <ul class="tea-list"><li><span class="tm">藤茶</span><span class="tg">3 g</span><span class="td">洗茶 5 s</span></li><li><span class="tm">麦冬</span><span class="tg">3 g</span><span class="td">刀背拍裂出味（不拍需焖 10 min）</span></li><li><span class="tm">罗汉果</span><span class="tg">1/8 颗</span><span class="td">连壳敲碎，禁整颗</span></li></ul>
+      <p class="tea-note">藤茶垫底，注 100 ml 摇 5 s 洗茶倒掉（勿满杯注水后再倒）；再沸水直冲 650 ml，闷 5—8 min。续水 2—3 次，总量 600—800 ml；21:30 前饮完、22:00 后不喝水。三味零咖啡因，不影响入睡。麦冬属块根，必须拍裂后才可杯泡（打碎或延长焖泡），罗汉果连壳敲碎取 1/8 颗；日袋未含麦冬，全天仅夜袋 3 g。</p>
+    </article>
+  </div>
+  <p class="tip">塑料杯：水温降到 60 ℃ 以下再拧盖；杯盖勿久闷，每 5 min 松盖放气；杯身雾化发白或有异味立即换新。</p>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>七要素 Todo · 14 条</h2>
+    <ul class="todo-list" id="todoList"><li class="todo must"><label><input type="checkbox" data-i="1"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">1</span><span class="tel">练</span><span class="tact">凯格尔训练 3 组 × 10 次（收缩会阴/肛周肌肉保持 5 秒、放松 5 秒，约 3 分钟，零器械零冲击，任何体重适用）</span>
+        <span class="tmeta">必做 · 晨起如厕后或静坐/通勤时 · 3 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="2"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">2</span><span class="tel">睡</span><span class="tact">冬至「一九」早卧晚起：今晚 22:30 前入睡、23:00 停手机，白天补觉 ≤20 min 稳住生物钟</span>
+        <span class="tmeta">必做 · 22:30</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="3"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">3</span><span class="tel">睡</span><span class="tact">晨起「三个 3 分钟」：醒后平躺 3 min → 靠坐 3 min → 双脚垂床沿 3 min 再下地（清晨 6—10 点心梗概率为其他时段 2—3 倍）</span>
+        <span class="tmeta">必做 · 晨起 · 9 min · 9 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="4"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">4</span><span class="tel">吃</span><span class="tact">补称体重（欠账 182 天，真源基线 93.46 kg，晨起空腹称、记录即可）＋晨袋装六安瓜片荷叶陈皮饮直冲带走：🟢 恢复荷叶 3 g、陈皮回 5 g（新窗口 12-28—2027-01-01），瓜片整叶不洗茶，16:00 后只续清水</span>
+        <span class="tmeta">必做 · 晨起 / 07:30 · 7 min · 7 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="5"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">5</span><span class="tel">吃</span><span class="tact">杂粮饭一锅三顿（v3.1 周一祛湿开局：杂粮米 40＋赤小豆 25＋藜麦 20＋燕麦片 15，一份 100 g；一锅 300 g：杂粮米 120＋赤小豆 75＋藜麦 60＋燕麦片 45；赤小豆 25 g 为每日上限，今晚 21:00 泡足 12 h 倒泡豆水；燕麦片泄压后拌入焖 8—10 min；白水 ≥2500 ml，盒饭避腊味/浓汤/酒/甜饮）</span>
+        <span class="tmeta">必做 · 全天 / 21:00 泡豆</span></span></label></li><li class="todo imp"><label><input type="checkbox" data-i="6"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">6</span><span class="tel">练</span><span class="tact">Day1 推·基础（跪姿俯卧撑 4×力竭-2＋跪姿宽距 3×12＋凳子臂屈伸 3×10＋平板支撑 3×40s；零器械无跳跃、≤20 min 收工后室内完成，晴冷温差 13 ℃不宜户外，93.46 kg ≥85 kg 低冲击红线）</span>
+        <span class="tmeta">重要 · 23:30 后 · 18 min · 18 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="7"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">7</span><span class="tel">学</span><span class="tact">MPA 考后第九天：出分提前到 1 月底前（春节前），按「稳/险/悬」三档估分定位，整理复试材料清单（准考证/身份证/本科成绩单/学历学位证/工作年限证明/简历），查目标院校复试形式与公共管理思政理论范围；国考与事业编均已考完，不再投入</span>
+        <span class="tmeta">必做 · 全天</span></span></label></li><li class="todo opt"><label><input type="checkbox" data-i="8"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">8</span><span class="tel">学</span><span class="tact">复试预案（可选）：英语自我介绍 1 分钟＋3 分钟两版开口练 20 min，按「背景—任务—做法—结果」梳理 2 个工作案例</span>
+        <span class="tmeta">可选 · 21:00 · 20 min · 20 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="9"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">9</span><span class="tel">干</span><span class="tact">案点工会业务梳理：对照省总工会皖工劳监函字〔2026〕5 号与太和县「工会＋法院＋检察院＋人社＋司法」一站式联动做法，核对 12351/12333/12345 通道，列 3 件年后先办事项</span>
+        <span class="tmeta">必做 · 20:00 · 20 min · 20 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="10"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">10</span><span class="tel">干</span><span class="tact">办案期节奏：7:00 出门、8:00—23:30 在案点，白天备考时间归零，只留 23:30 后碎片＋周末，别排「上午学 2 小时」</span>
+        <span class="tmeta">必做 · 20:20 · 5 min · 5 min</span></span></label></li><li class="todo opt"><label><input type="checkbox" data-i="11"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">11</span><span class="tel">爽</span><span class="tact">晴日追光 20—30 min：AQI 36 优、晴 0—13 ℃，白天靠窗或阳台晒太阳稳血清素与褪黑素节律，别清晨户外吹风；戴帽围巾护头颈、口罩护嗓（常咳嗽）</span>
+        <span class="tmeta">可选 · 午后 · 25 min · 25 min</span></span></label></li><li class="todo opt"><label><input type="checkbox" data-i="12"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">12</span><span class="tel">爽</span><span class="tact">睡前做减法：23:00 停手机、4-7-8 放松呼吸（鼻吸 4 s、屏息 7 s、缓慢呼气 8 s），躺下思绪多就把顾虑逐条写下，22:00 后不喝水</span>
+        <span class="tmeta">可选 · 22:30 · 15 min · 15 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="13"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">13</span><span class="tel">重复</span><span class="tact">费曼复盘（固定）：把今天记下的 1—2 道考场题用大白话讲一遍（合书改写不重看，录音 3 min），不对答案不纠结</span>
+        <span class="tmeta">必做 · 19:30 · 10 min · 10 min</span></span></label></li><li class="todo must"><label><input type="checkbox" data-i="14"><span class="tdot"></span>
+        <span class="tbody"><span class="tno">14</span><span class="tel">重复</span><span class="tact">23:25 打卡（任务表 ＋ 学习进度表）</span>
+        <span class="tmeta">必做 · 23:25 · 5 min · 5 min</span></span></label></li></ul>
+  </div>
+  <div class="card">
+    <h2>项目进度</h2>
+    <div class="prow"><b>MPA 联考</b><span>✅ 12-19 已考完，出分提前到 1 月底前 · 留准考证备复试/调剂</span><em>done</em></div><div class="prow"><b>国考</b><span>✅ 11-29 已考完，按计划收尾不再投入</span><em>done</em></div><div class="prow"><b>减重</b><span>基线 93.46 kg，已 182 天未称重</span><em>🔴 补称</em></div><div class="prow"><b>党校研究生</b><span>2026 秋学期在读，期末 2027-01</span><em>—</em></div>
+    <p class="tip">倒计时：MPA 联考 ✅ 已考完（12-19）｜冬至第 7 天（12-22 交节 · 一九第 7 天 · 距大寒 23 天）。考后第九天：留好准考证，出分提前到 1 月底前，可整理复试材料、估分定位。</p>
+  </div>
+</section>
+
+<div class="sec" id="news"><h2>七元素新闻</h2><span>14 条 · 2 条／要素</span></div>
+<div class="ngroup" style="--c:#7c83d8">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg></span><h3>睡 · 睡眠健康</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://www.xinhuanet.com/government/20261225/224121932b574aca9ac55cbec9bbad3d/c.html" target="_blank" rel="noopener" style="--c:#7c83d8">
+          <h4>新华社：数九寒天护心核心在「藏」，晨起记住「三个 3 分钟」</h4><p>新华社 12-25 访东直门医院郝学增：三部门发布首个国家级低温心脑血管风险提示。清晨 6—10 点心梗概率为其他时段 2—3 倍；建议 9—10 点入睡、待日出起床，平躺 3 分钟、靠坐 3 分钟、床沿垂足 3 分钟再下地，运动避开清晨。</p>
+          <div class="nfoot"><span class="src">新华社</span><span class="tags"><span class="tag">清晨高危窗口</span><span class="tag">三个3分钟</span></span></div></a><a class="nc" href="http://jjckb.xinhuanet.com/20261220/2423a7be4d6a4fb48bbbf6da83b6f306/c.html" target="_blank" rel="noopener" style="--c:#7c83d8">
+          <h4>经济参考报：冬季养生先「藏」好，夜温每降 1 ℃收缩压升 1.3 mmHg</h4><p>新华健康 12-20 直播，江苏省名中医欧阳八四提示：夜温每降 1 ℃，收缩压可升 1.3 mmHg；清晨 4—8 点约占心脑血管事件三成，起床遵循「三个半分钟」，做事宜缓。脾胃弱、痰湿或感冒咳嗽者不宜厚补，先缓一缓。</p>
+          <div class="nfoot"><span class="src">经济参考报 · 新华健康</span><span class="tags"><span class="tag">夜温与血压</span><span class="tag">三个半分钟</span></span></div></a></div></div><div class="ngroup" style="--c:#e0a33a">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3c-1.7 1.6-2.5 3.8-2.5 6.5S15.3 14 17 15v6"/></svg></span><h3>吃 · 饮食营养</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://wjw.xiaogan.gov.cn/zwdt/jkkp/202612/t20261225_606567.shtml" target="_blank" rel="noopener" style="--c:#e0a33a">
+          <h4>孝感市卫健委 12-25：冬季进补少食肥甘厚味，鸡蛋豆腐补优质蛋白</h4><p>《素问》讲「肥者令人内热，甘者令人中满」，油腻甜食与油炸滋腻易加重脾胃负担、滋生内热。卫健委建议清蒸白灼，优质蛋白选鸡蛋、豆腐、低脂奶与去皮禽肉；每天谷类 200—300 g 中全谷物和杂豆占 50—150 g，定时定量不暴食。</p>
+          <div class="nfoot"><span class="src">孝感市卫生健康委</span><span class="tags"><span class="tag">肥甘生内热</span><span class="tag">主食粗细搭配</span></span></div></a><a class="nc" href="https://www.ha.chinanews.com.cn/news/zgxwb/2026/1209/72202.shtml" target="_blank" rel="noopener" style="--c:#e0a33a">
+          <h4>中新网：冬季进补先辨体质，湿热质重点是清热利湿、饮食清淡</h4><p>河南省健康中原服务保障中心科普：湿热质常见面部油光、易生痤疮、口苦尿黄，养生重点是清热利湿，宜清淡、多食绿豆黄瓜芹菜莲藕等，尽量戒除辛辣燥热及大补之品，规律作息；痰湿质思路在「通」不在「补」，严限肥甘厚味与甜腻冷饮。</p>
+          <div class="nfoot"><span class="src">中国新闻网 · 河南省健康中原服务保障中心</span><span class="tags"><span class="tag">湿热宜清淡</span><span class="tag">痰湿重通不重补</span></span></div></a></div></div><div class="ngroup" style="--c:#6aa86a">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M20 9v6M7 6v12M17 6v12M7 12h10"/></svg></span><h3>练 · 运动健身</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://www.sport.gov.cn/n20001280/n20001265/n20066978/c29441705/content.html" target="_blank" rel="noopener" style="--c:#6aa86a">
+          <h4>国家体育总局：大体重减脂从温和运动开始，先避跑步跳绳与负重深蹲</h4><p>《中国体育报》为大体重人群给出安全起步方案：优先水中行走与平地慢走，每次 10—15 分钟、每周 3—4 次逐步加到 30 分钟；爬楼只上不下并扶稳扶手借手臂分力。初期暂避跑步、跳绳、负重深蹲与扭腰搬重物，合并基础病者先咨询医生。</p>
+          <div class="nfoot"><span class="src">国家体育总局 · 中国体育报</span><span class="tags"><span class="tag">平地慢走起步</span><span class="tag">初期避高冲击</span></span></div></a><a class="nc" href="https://cfnews.org.cn/newsinfo/11438522.html" target="_blank" rel="noopener" style="--c:#6aa86a">
+          <h4>中国妇女报：凯格尔先找准盆底肌，慢收慢放 3—5 秒、不屏气</h4><p>盆底肌像「吊床」托住盆腔器官。找肌肉可借憋尿感辨认肛门与尿道周围向上收紧，但不可把中断排尿当日常训练；躺坐站均可，腹部大腿臀部放松，缓慢收缩 3—5 秒再完全放松 3—5 秒，自然呼吸不屏气，初期每组 8—10 次、每天 2—3 组。</p>
+          <div class="nfoot"><span class="src">中国妇女报</span><span class="tags"><span class="tag">3至5秒慢收慢放</span><span class="tag">不屏气不代偿</span></span></div></a></div></div><div class="ngroup" style="--c:#5f8fc4">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3V9.5"/><path d="M21 7v6"/></svg></span><h3>学 · 学习考试</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://www.cet.com.cn/cms/show-10688639.html" target="_blank" rel="noopener" style="--c:#5f8fc4">
+          <h4>中国经济时报：27 考研 1 月底前出分，复试窗口收窄、公共管理加考思政</h4><p>教育部明确研考笔试成绩 1 月底前发布，较往年提前约一个月，复试与调剂随之前置。复试规定：面试必要、差额不少于招生计划 120%，公共管理等 7 个专业学位复试须考思想政治理论并计入总成绩；现阶段宜先备简历、口语与材料。</p>
+          <div class="nfoot"><span class="src">中国经济时报</span><span class="tags"><span class="tag">1月底前出分</span><span class="tag">公共管理考思政</span></span></div></a><a class="nc" href="https://yzst.chsi.com.cn/zsgs/zsjz/detail.action?schCode=89611&zsgsId=3548297811" target="_blank" rel="noopener" style="--c:#5f8fc4">
+          <h4>研招网 MPA 章程样本：复试含思政笔试与综合素质面试，定向就业不转档案</h4><p>中共北京市委党校 2027 年 MPA 招生章程明确：面向党政机关等在职定向就业人员，复试考核思想政治理论笔试、学科知识结构与外语、思政素质与品德面试；录取后档案、户口、社保和人事关系均不转入，并与招生单位及所在单位分别签定向就业合同。</p>
+          <div class="nfoot"><span class="src">中国研究生招生信息网 · 中共北京市委党校</span><span class="tags"><span class="tag">定向就业</span><span class="tag">复试思政笔试</span></span></div></a></div></div><div class="ngroup" style="--c:#8b8a86">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><h3>干 · 职场时政</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://www.ahghw.org.cn/tzgg/11260421.html" target="_blank" rel="noopener" style="--c:#8b8a86">
+          <h4>安徽省总工会提示函原文：工资至少月付一次，支付记录保存两年以上</h4><p>皖工劳监函字〔2026〕5 号要求工资以法定货币按月支付、提供工资清单，节假日须提前在最近工作日支付；工程建设领域落实农民工工资专用账户。用人单位应自查自纠，劳动者可拨 12345、12333、12351 反映。</p>
+          <div class="nfoot"><span class="src">安徽省总工会</span><span class="tags"><span class="tag">月付一次</span><span class="tag">12351工会热线</span></span></div></a><a class="nc" href="https://www.ahghw.org.cn/xwzx/sxgh/fys/11261371.html" target="_blank" rel="noopener" style="--c:#8b8a86">
+          <h4>太和县总工会：建「工会＋法院＋检察院＋人社＋司法」职工法律一站式中心</h4><p>依托县综治中心设法律咨询、协商调解、裁前调解与仲裁诉讼代理，法院设劳动争议诉调对接工作室；对恶意欠薪等疑难案件多部门会商，运用「一函两书」把矛盾化解在源头，形成「法治宣传—咨询—调解—仲裁—诉讼代理」闭环。</p>
+          <div class="nfoot"><span class="src">安徽省总工会 · 太和县总工会</span><span class="tags"><span class="tag">五方联动</span><span class="tag">一函两书</span></span></div></a></div></div><div class="ngroup" style="--c:#d987a8">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span><h3>爽 · 情绪与节气</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://wjw.shenyang.gov.cn/ztzl/xsxxjkdjt/202612/t20261216_5133842.html" target="_blank" rel="noopener" style="--c:#d987a8">
+          <h4>沈阳市卫健委：冬季「情绪感冒」不是犯懒，上午晒 20—30 分钟太阳</h4><p>日照少使血清素下降、褪黑素分泌紊乱，出现嗜睡、疲惫、偏爱甜食与兴趣减退。建议抓住晴天上午户外晒 20—30 分钟或散步，拉开窗帘引光入室，固定起床睡觉时间；在家拉伸、原地踏步也有效，别靠大量甜食提情绪，持续两周以上影响生活应就诊。</p>
+          <div class="nfoot"><span class="src">沈阳市卫生健康委</span><span class="tags"><span class="tag">晒20至30分钟</span><span class="tag">别靠甜食</span></span></div></a><a class="nc" href="http://epaper.sznews.zj.cn/html/2026-12/23/content_144943_4136529.htm" target="_blank" rel="noopener" style="--c:#d987a8">
+          <h4>绍兴新闻网 12-23：五件小事把冬季情绪「晒」回来，三线索分清是不是该就医</h4><p>光照减少使褪黑素分泌延长、血清素合成降低。判断看三条：是否每年秋冬规律出现、是否持续两周以上难缓解、是否影响工作饮食睡眠交往。对策为上午户外二三十分钟、规律作息睡七八小时、每周三至五次室内运动、优先全麦燕麦配蛋白、保持亲友联系。</p>
+          <div class="nfoot"><span class="src">绍兴新闻网</span><span class="tags"><span class="tag">三条就医线索</span><span class="tag">规律作息</span></span></div></a></div></div><div class="ngroup" style="--c:#a07bc0">
+        <div class="nghead"><span class="ngico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 0 0-4 4v1"/><path d="M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 0 0 4-4v-1"/></svg></span><h3>重复 · 认知方法</h3><span class="line"></span></div>
+        <div class="ngrid"><a class="nc" href="https://xfy.jisu.edu.cn/info/1038/5213.htm" target="_blank" rel="noopener" style="--c:#a07bc0">
+          <h4>吉首大学：高效学习 5 法，费曼＋主动回忆＋间隔重复＋每周 15 分钟复盘</h4><p>费曼法要求合书用大白话讲，卡壳处回教材补；主动回忆拿白纸默写要点再对照遗漏；间隔重复按 20 分钟、1 天、2 天、7 天安排；康奈尔笔记以线索栏遮住主栏自测，每周固定 15 分钟复盘这周学了什么、哪些方法有效。</p>
+          <div class="nfoot"><span class="src">吉首大学</span><span class="tags"><span class="tag">白纸主动回忆</span><span class="tag">每周15分钟复盘</span></span></div></a><a class="nc" href="https://www.rmlt.com.cn/2026/1214/759589.shtml" target="_blank" rel="noopener" style="--c:#a07bc0">
+          <h4>人民论坛 12-14：岁末复盘最见功力，把「结果」还原为「过程」</h4><p>复盘第一层是穿透数据看机制，辨别成绩中哪些可迁移、哪些属不可复制的特殊条件，区分偶发扰动与机制梗阻；第二层把隐性经验显性化，从「知道怎么做」提炼为「知道为什么」；第三层以认知更新带动制度更新，把有效路径沉淀为稳定规程。</p>
+          <div class="nfoot"><span class="src">人民论坛</span><span class="tags"><span class="tag">结果还原为过程</span><span class="tag">经验显性化</span></span></div></a></div></div>
+
+<div class="sec" id="picks"><h2>八版块精选</h2><span>8 条 · 横滑查看</span></div>
+<div class="hscroll"><a class="sc" href="https://www.163.com/dy/article/LF5TI8J70531PW97.html" target="_blank" rel="noopener">
+      <span class="ssec">AI科技</span><h4>264 亿参数压到 4.8 GB：Neutrino-2 让 16 GB 内存 MacBook Air 本地跑</h4><p>EETOP 12-27：Fermion Research 将 Inkling-2-Mini 权重压缩逾 90% 至约 4.8 GB，配 131 MB 辅助模型做投机解码，16 GB 无风扇 M5 MacBook Air 上最高每秒 102.1 token、九项基准平均保留 98.8% 准确率；但 GPQA-Diamond 降至 78.8%，部分用户反馈 Agent 任务可能陷入循环。</p><span class="ssrc">EETOP 半导体社区</span></a><a class="sc" href="https://m.chinanews.com.cn/wap/detail/chs/zw/10732217.shtml" target="_blank" rel="noopener">
+      <span class="ssec">健康</span><h4>中新网：冬季进补不是人人适合，湿热明显者先清再补</h4><p>北京地坛医院江宇泳：口干口苦、面部易长痘、大便黏腻、舌苔黄厚、一吃温补就上火，说明体内有湿热，不适合大补；补多了先停滋补与油腻药膳，饮食清淡、多喝温水，可用白萝卜、陈皮、炒麦芽消积和胃，日常鸡蛋、牛奶、杂粮、萝卜白菜就够。⚠️ 涉温燥食材按 v3.0 去姜、湿热火盛跳过。</p><span class="ssrc">中国新闻网</span></a><a class="sc" href="https://www.ceweekly.cn/cewsel/2026/1222/504902.html" target="_blank" rel="noopener">
+      <span class="ssec">财经</span><h4>中国经济周刊十问十答：财政「更加积极有效」，货币连续第三年适度宽松</h4><p>中央财办解读中央经济工作会议：明年财政在「更加积极」基础上增加「有效」，保持支出强度、提高资金使用效益，发行超长期特别国债支持「两重」「两新」；货币政策综合运用降准降息保持流动性充裕；就业优先首次与财政、货币三大政策并列，涉企重大调整留出合理过渡期。</p><span class="ssrc">中国经济周刊</span></a><a class="sc" href="https://yzst.chsi.com.cn/zsgs/zsjz/detail.action?zsgsId=3548000071&schCode=10005" target="_blank" rel="noopener">
+      <span class="ssec">备考</span><h4>北工大 2027 硕士招生章程：MPA 复试思政理论计入总成绩、差额不少于 120%</h4><p>研招网章程明确：复试时间地点与办法以学校公布为准，采取差额形式、进入复试人数不少于招生计划 120%；会计、工商管理、公共管理等专业学位考生的思想政治理论考试在复试中进行并计入总成绩；复试前开展人证识别与报考资格复审，同等学力考生须加试两门本科主干课。</p><span class="ssrc">中国研究生招生信息网 · 北京工业大学</span></a><a class="sc" href="https://www.dongyang.gov.cn/col/col1229163133/art/2026/art_fa2b832be4d941a9b0f628173addfb7a.html" target="_blank" rel="noopener">
+      <span class="ssec">家庭</span><h4>东阳市政府：婚前协议＋遗嘱公证，重组家庭财产规划「黄金组合」</h4><p>继子女能否继承继父母遗产，关键看是否形成扶养关系（抚养职责、成年无行为能力者照料、赡养义务占一条即可能被认定）。建议先办公证婚前财产协议划清各自名下财产防混同，再各自立遗嘱明确由亲生子女继承；婚前个人房产属个人财产，不因再婚自动变共同财产。</p><span class="ssrc">东阳市人民政府</span></a><a class="sc" href="https://developers.weixin.qq.com/miniprogram/dev/framework/security" target="_blank" rel="noopener">
+      <span class="ssec">副业</span><h4>微信小程序安全指引：最小权限、后台鉴权与敏感信息脱敏三条底线</h4><p>微信开放文档提醒：小程序前端代码可被反混淆，重要业务逻辑与鉴权必须放后台或云函数；不信任用户提交数据，敏感数据禁止明文或可逆编码保存；手机号、身份证、银行卡展示须脱敏。「家物管」等自有小程序上线前可按此逐项自查。</p><span class="ssrc">微信开放文档</span></a><a class="sc" href="https://www.rmlt.com.cn/2026/1218/759670.shtml" target="_blank" rel="noopener">
+      <span class="ssec">认知</span><h4>人民论坛 12-18：在「多想一步」中增长才干，复盘总结打一仗进一步</h4><p>调查研究多想一步穿透表象抓根源，风险预判多想一步下好先手棋，抓落实多想一步预判政策下沉的堵点；任务收尾留复盘时间，梳理哪些经验可固化、哪些教训须引以为戒，把零散经历转化为系统认知，从被动履职转向主动成长。</p><span class="ssrc">人民论坛</span></a><a class="sc" href="https://www.163.com/dy/article/LEPD0VPC0514DTOA.html" target="_blank" rel="noopener">
+      <span class="ssec">雅趣</span><h4>「在安徽过大年」主场落地骆岗：13 位书法家现场写春联、非遗巡游</h4><p>12 月 26—27 日省文旅消费季主场在合肥骆岗公园航站楼南广场举行，省书画院送福字写春联、省美术馆办少儿美术展、省非遗中心组织吹糖人与剪纸体验；省总工会「送万福 进万家」设新春市集，13 位书法家现场写春联、12 位劳模推介年货、3 个中医义诊摊位。元旦返肥可顺路观展。</p><span class="ssrc">安徽文旅 · 网易号</span></a></div>
+
+<div class="sec" id="cards"><h2>知识卡片</h2><span>5 张 · 点开看细节</span></div>
+<details class="kc"><summary><span class="knum">01</span><span>🎯 MPA 考后第九天｜1 月底前出分，复试材料现在备齐</span><span class="kplus">+</span></summary><div class="kbody"><p>12-19 上午管综、下午英语二已考完。教育部明确 2027 研考笔试成绩 1 月底前发布、大概率春节前可查，国家线与复试时间待官方公告。查分、复试、调剂都要准考证，妥善保存到录取结束。现在做不依赖分数的事：按「稳/险/悬」三档估分定位、整理成绩单/学历学位证/工作年限证明/简历、了解目标院校复试形式与公共管理思政理论范围；成绩复核通常只有出分后 3—5 天，提前记好查分入口。</p></div></details><details class="kc"><summary><span class="knum">02</span><span>🟢 荷叶连 5 停 2 新窗口第 1 天（12-28 恢复 3 g 荷叶＋5 g 陈皮）</span><span class="kplus">+</span></summary><div class="kbody"><p>底茶六安瓜片 3 g（周一整叶入袋不洗茶）。日袋 5 味：瓜片 3 g＋干荷叶 3 g（撕碎）＋陈皮 5 g（掰小瓣）＋枸杞 8 粒＋山楂片 3 g，装袋顺序陈皮压底→荷叶碎→瓜片→山楂片→枸杞撒面；直冲 650 ml 首泡 5 min、续水每泡 +1 min、可续 4—5 次、总量 1300—1600 ml。16:00 后只续清水，17:00 起少抿。新窗口 12-28—2027-01-01，01-02/03 停 2 天陈皮回 6 g。夜袋三味不变、21:30 停饮。</p></div></details><details class="kc"><summary><span class="knum">03</span><span>冬至「一九」第 7 天＋晴 0—13 ℃：温差 13 ℃，护颈口罩、训练收室内</span><span class="kplus">+</span></summary><div class="kbody"><p>六安今日晴 0—13 ℃（中国天气网 13/0 ℃、墨迹 13/0 ℃、中央气象台 13/1 ℃，按早晚偏冷备衣）、湿度约 54%、降水 0%、AQI 36 优、东风 2 级；墨迹提示感冒极易发生、气温过低较不适宜户外运动。晨起「三个 3 分钟」缓起身，戴帽围巾护头颈、口罩护嗓，训练收室内零器械无跳跃（93.46 kg ≥85 kg 低冲击红线），Day1 推·基础 18 min。安徽 31 日冷空气、元旦平均降 7—10 ℃，提前备厚衣。</p></div></details><details class="kc"><summary><span class="knum">04</span><span>周一主食 · 祛湿开局（配方 v3.1）＋ 今晚 21:00 泡赤小豆 25 g</span><span class="kplus">+</span></summary><div class="kbody"><p>杂粮饭配方 v3.1（主食唯一真源）周一＝杂粮米 40＋赤小豆 25＋藜麦 20＋燕麦片 15（一份 100 g，一锅 300 g：杂粮米 120＋赤小豆 75＋藜麦 60＋燕麦片 45）。赤小豆 25 g 为每日上限、仅周一/四/五，今晚 21:00 泡足 12 h、下锅前倒泡豆水；燕麦片泄压后拌入焖 8—10 min，每天喝水 ≥2500 ml。案点盒饭日以食堂为主、杂粮饭作补；遇腊味、浓汤或高嘌呤菜时该顿主食减到 60—70 g。</p></div></details><details class="kc"><summary><span class="knum">05</span><span>尿酸 506 的冬季防线：白水 + 避酒甜饮浓汤 + 缓减重</span><span class="kplus">+</span></summary><div class="kbody"><p>冬季痛风高发三因：喝水少尿量降、火锅浓汤酒甜饮料集中、天冷动少代谢变差。尿酸约 80% 来自自身代谢，饮食控制有限但必须守底线：每天分次喝够 2000—2500 ml 白水，腊制腌制熏制肉、动物内脏、贝壳类、浓肉汤与所有酒严格避开；果汁、含糖饮料等高果糖同样升尿酸。减重求缓不求快——每月 1—2 kg，突击节食与剧烈运动反诱发痛风；温补厚味按湿热火盛红线跳过。</p></div></details>
+
+<div class="foot">
+  PetDeer 晨间融合 · 连续第 78 天 ｜ 生成：Buddy<br>
+  禁入红线：薏米（含炒薏米）、黑米、干冬瓜皮、马齿苋——无库存不入方 ｜ 甘草 0 g
+</div>
+</div>
+
+<button id="top" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  var KEY = "petdeer_todo_2026-12-28";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ saved = {}; }
+  document.querySelectorAll("#todoList input[type=checkbox]").forEach(function(cb){
+    var i = cb.getAttribute("data-i");
+    if (saved[i]) cb.checked = true;
+    cb.addEventListener("change", function(){
+      saved[i] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle("active", i === idx); });
+  }
+  window.addEventListener("scroll", spy, {passive:true}); spy();
+
+  var top = document.getElementById("top");
+  window.addEventListener("scroll", function(){
+    top.classList.toggle("show", window.scrollY > 600);
+  }, {passive:true});
+  top.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+})();
+</script>
+</body>
+</html>
